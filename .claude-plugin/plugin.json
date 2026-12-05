@@ -1,0 +1,7 @@
+{
+  "name": "dig",
+  "version": "0.1.0",
+  "description": "Turn your Instagram saves into notes you can act on, filed in Notion, and turn any one of them into a small working prototype.",
+  "author": { "name": "Eric Devlin" },
+  "keywords": ["instagram", "saves", "notion", "prototype", "bookmarks"]
+}
