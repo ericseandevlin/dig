@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Dig">
+  <rect width="128" height="128" rx="28" fill="#111111"/>
+  <rect x="42" y="20" width="44" height="10" rx="5" fill="#FFFFFF"/>
+  <rect x="59" y="24" width="10" height="56" rx="5" fill="#FFFFFF"/>
+  <path d="M64 110 C 54.5 102.5 46 92.5 46 82 L 46 74 Q 64 66 82 74 L 82 82 C 82 92.5 73.5 102.5 64 110 Z" fill="#FFFFFF"/>
+</svg>
