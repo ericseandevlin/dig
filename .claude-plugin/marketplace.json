@@ -1,11 +1,14 @@
 {
   "name": "ericdevlin",
-  "owner": { "name": "Eric Devlin" },
+  "owner": {
+    "name": "Eric Devlin"
+  },
   "plugins": [
     {
       "name": "dig",
       "source": "./",
       "description": "Turn your Instagram saves into notes you can act on, filed in Notion, and turn any one of them into a small working prototype."
     }
-  ]
+  ],
+  "description": "Eric Devlin's plugins"
 }

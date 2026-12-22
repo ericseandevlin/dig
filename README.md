@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/icon.svg" width="120" alt="Dig">
+</p>
+
 # Dig
 
 I saved hundreds of Instagram posts for someday. Someday never came.
@@ -8,7 +12,6 @@ Dig is a Claude plugin that turns saved posts into notes you can act on, and tur
 
 - **dig-file:** give Claude a saved post (screenshots, the caption, a transcript, or your Instagram data export). It writes a note that leads with what the post was actually for. A recipe post gets the recipe. A list of ten tools gets the list. It adds one line on why the post matters for your own projects, and files it in a Notion "Saved Posts" database, or in `saved-posts.md` if Notion isn't connected.
 - **dig-try-it:** point at one save and write a sentence about what you had in mind. Claude builds the smallest thing that shows whether the idea works for you, with a README that says what's real and what's faked.
-- **Notion:** the plugin connects Notion's official MCP server, so filing works once you sign in.
 
 ## Install
 
@@ -19,7 +22,7 @@ In Claude Code:
 /plugin install dig@ericdevlin
 ```
 
-Or copy the `skills/` folders into `~/.claude/skills/`.
+Dig brings Notion's official MCP server with it, so filing works once you sign in. Or copy the two skill folders into `~/.claude/skills/`.
 
 ## Use it
 
@@ -29,7 +32,7 @@ Go through my Instagram export.            (point at the unzipped folder)
 Try it: could this work for my portfolio site?
 ```
 
-The first time, Dig asks what you're working on, so its "Useful for me" lines mean something. It keeps the answer in `dig-focus.md`.
+The first time, Dig asks what you're working on, so its "Useful for me" lines mean something. It keeps the answer in `dig-focus.md`, or on a Dig focus page in Notion.
 
 ## What it can't do
 
@@ -49,4 +52,4 @@ Three saves I ran through it:
 - **caire, a seam carving tool:** Try it compared seam carving with a normal crop for 4:5 posts. Carving won on a landscape with subjects at the edges and lost on a building facade.
 - **A Dutch auction sale for old stock:** filed as an idea, with two contradictions in the post flagged. Try it built a price clock you can scrub through, showing when each sample item drops below cost.
 
-The splat window in my lab started as a Try it, too.
+The splat window in my lab started as a Try it, too. I wrote up how I use Dig at [ericdevlin.co/p/dig](https://ericdevlin.co/p/dig/).
