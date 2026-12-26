@@ -1,52 +1,93 @@
+![Dig, for the Instagram posts you saved and never opened again](docs/dig.png)
+
 # Dig
 
-I saved hundreds of Instagram posts for someday. Someday never came.
+Dig is a free Claude plugin for the Instagram posts you saved.
 
-Dig is a Claude plugin that turns saved posts into notes you can act on, and turns any one of them into a small working prototype.
+1. **Give Dig your saves.** With Notion: connect it and point Dig at your list of saved posts. Without Notion: send screenshots of the posts or your [downloaded Instagram saves](https://dig.ericdevlin.co/docs.html#export), and your notes stay in the Claude chat.
+2. **Dig takes notes on each one.** It writes down the useful part, like the recipe or the steps, and why it could help with what you're working on.
+3. **Then it takes action.** Pick one you like, and Dig builds a small version for you to try. The rest stay in your notes.
 
-## What's in it
-
-- **dig-file:** give Claude a saved post (screenshots, the caption, a transcript, or your Instagram data export). It writes a note that leads with what the post was actually for. A recipe post gets the recipe. A list of ten tools gets the list. It adds one line on why the post matters for your own projects, and files it in a Notion "Saved Posts" database, or in `saved-posts.md` if Notion isn't connected.
-- **dig-try-it:** point at one save and write a sentence about what you had in mind. Claude builds the smallest thing that shows whether the idea works for you, with a README that says what's real and what's faked.
-- **Notion:** the plugin connects Notion's official MCP server, so filing works once you sign in.
+You can play with three things it built at [dig.ericdevlin.co](https://dig.ericdevlin.co).
 
 ## Install
 
-In Claude Code:
+Questions before you install? What it installs, what it can see and how to remove it are all on the [questions page](https://dig.ericdevlin.co/docs.html).
+
+**In Claude on the web or in the desktop app:** open Plugins in the sidebar. Some accounts still call it Customize. Press Add, then Add marketplace, then Add from a repository, and paste `ericseandevlin/dig`. Dig shows up under Discover. Open it and press Add. After that it works in Claude's phone app too.
+
+- You need a Claude account. The free one works. What Dig does counts toward your plan's usual limits.
+- In Claude's settings, under Capabilities, check that "Code execution and file creation" is on.
+- On a work account, your company may have to allow it.
+
+**In Claude Code:**
 
 ```
 /plugin marketplace add ericseandevlin/dig
 /plugin install dig@ericdevlin
 ```
 
-Or copy the `skills/` folders into `~/.claude/skills/`.
+To remove Dig later, open it in Claude and choose Remove from its menu. In Claude Code, run `/plugin uninstall dig@ericdevlin`.
 
-## Use it
+Notion is optional. To connect it, open Dig on Claude's Plugins page and click the Connectors tab. In Claude Code, run `/mcp` and sign in there. Connecting it lets Claude read and change anything you can in Notion.
+
+## Take notes on your saves
 
 ```
-Here's a post I saved, file it.            (attach screenshots or paste the caption)
-Go through my Instagram export.            (point at the unzipped folder)
-Try it: could this work for my portfolio site?
+Here's my list of saved posts in Notion. Take notes on them.
 ```
 
-The first time, Dig asks what you're working on, so its "Useful for me" lines mean something. It keeps the answer in `dig-focus.md`.
+- Dig opens each row and does ten at a time. It lists the ones with only a link, so you can send a screenshot.
+- The note starts with whatever the post was for. A recipe gets you the recipe, and a list of ten tools gets you the ten tools.
+- It also writes down what the creator is holding back ("comment and I'll DM it") and anything it couldn't read.
+- Dig asks what you're working on, so it can say why a save might be useful to you. In Claude Code or Notion it can save your answer, so it only asks once. If a save doesn't fit anything, the note says "Nothing specific."
 
-## What it can't do
+Have one post? Attach a screenshot and say "file it."
 
-Instagram has no API for saved posts, and Dig doesn't log in to your account or scrape it. So:
+## Try it
 
-- **The data export** (Settings, Your activity, Download your information, JSON) gives Dig the link, creator and date for every save, but no captions or images. Dig files those as stubs and tells you which ones to send a screenshot for.
-- **A shared link** usually hits Instagram's login wall. Send a screenshot or the caption instead.
-- **Videos:** in Claude Code, if you have `ffmpeg` (and a local speech-to-text tool like `whisper`), Dig can read a downloaded video's frames and audio. Otherwise it works from screenshots and the caption.
+Attach a screenshot of a post, or paste its caption, and say what you were thinking:
 
-My own version runs every Sunday on my Mac and pulls new saves automatically. That part needs my Instagram session, so it isn't in this plugin.
+```
+Try this. Make me a shopping list for six.
+```
 
-## Examples
+You get the smallest thing that answers the question, in its own folder, with a README that says how to open it and what's faked in it.
 
-Three saves I ran through it:
+Three I've run:
 
-- **20 AI design slop tells (a reel):** filed as a checklist. Try it built a script that scores any page out of 20 and shows the evidence for each tell.
-- **caire, a seam carving tool:** Try it compared seam carving with a normal crop for 4:5 posts. Carving won on a landscape with subjects at the edges and lost on a building facade.
-- **A Dutch auction sale for old stock:** filed as an idea, with two contradictions in the post flagged. Try it built a price clock you can scrub through, showing when each sample item drops below cost.
+- **A tool that narrows photos without squashing them.** Try It compared it with a normal crop. It won on a landscape with things at both edges, and it bent the lines on a building.
+- **A list of 20 signs a page was made by AI.** Try It turned it into a script that scores a page out of 20 and shows what it found.
+- **A sale that gets 5% cheaper every hour.** Try It built a clock you can drag through the day to see when each item drops below what it cost.
 
-The splat window in my lab started as a Try it, too.
+The [splat window](https://ericdevlin.co/lab/splat-window/) on my site started this way too.
+
+## What to give it
+
+- **A list in Notion.** Each row needs a caption, a transcript or a picture. This part is new and has only been tested on made-up saves.
+- **Screenshots** work well. Send every slide of a carousel.
+- **The caption or a transcript**, pasted in.
+- **A downloaded video**, in Claude Code with `ffmpeg` installed. Add a speech-to-text tool like `whisper` if you want it to hear the audio.
+- **Your downloaded Instagram saves**, as JSON. [How to download them](https://dig.ericdevlin.co/docs.html#export). Dig takes notes from the captions, ten saves at a time. Older files have no captions, and pictures are never in there, so it asks for a screenshot of any save it can't read. This part is new and has only been tested on made-up saves, so tell me if it trips on yours.
+
+A link by itself usually stops at Instagram's login page.
+
+## What it reads and writes
+
+- **Reads:** the screenshots, captions or files you give it, your answer about what you're working on, and your list in Notion if you connect it. Never your Instagram account.
+- **In Claude:** what it builds and your notes show up in the chat.
+- **In Claude Code:** builds go in a folder called `try-it`, notes go in `saved-posts.md`, and your answer goes in `dig-focus.md`.
+- **In Notion:** notes go in a database called Saved Posts, or in your own if you tell Dig to use it. It's told to ask before it makes one. After that it adds notes as it goes.
+- It's told to ask before it posts, spends money, signs up for anything or installs anything outside its own folder.
+
+## Privacy
+
+Dig has no server and collects nothing. It never asks for your Instagram login. What you share goes to Claude, and to your own Notion if you connect it. Their terms cover what they do with it.
+
+There's more on the [questions page](https://dig.ericdevlin.co/docs.html).
+
+My own copy goes through my new saves every Sunday. That runs on my account and my computer, so it isn't in this plugin.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
