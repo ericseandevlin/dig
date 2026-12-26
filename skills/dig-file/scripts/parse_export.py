@@ -9,8 +9,9 @@ out each instagram.com post link with the nearest creator name, timestamp and
 collection name. HTML exports are read by link and nearby text.
 
 Output: one JSON object per line (or CSV with --csv):
-  {"url", "shortcode", "creator", "saved_at", "collection"}
-The export never contains captions or images, only these fields.
+  {"url", "shortcode", "creator", "saved_at", "collection", "caption"}
+Newer exports hold most captions. Older ones have none, so "caption" is empty.
+No export holds the pictures or video.
 """
 import csv
 import html
@@ -30,6 +31,53 @@ def ts_to_iso(value):
         return datetime.fromtimestamp(int(value), tz=timezone.utc).date().isoformat()
     except (TypeError, ValueError, OSError, OverflowError):
         return ""
+
+
+def fix_text(s):
+    """Instagram writes UTF-8 bytes as separate characters. Put them back together."""
+    try:
+        return s.encode("latin-1").decode("utf-8")
+    except (UnicodeEncodeError, UnicodeDecodeError):
+        return s
+
+
+def row(url, creator="", saved_at="", collection="", caption=""):
+    return {"url": url, "creator": fix_text(creator), "saved_at": saved_at,
+            "collection": fix_text(collection), "caption": fix_text(caption)}
+
+
+def label_groups(items):
+    """Split a newer export's label_values list into {label: value} and {title: [nested lists]}."""
+    values, groups = {}, {}
+    for it in items if isinstance(items, list) else []:
+        if not isinstance(it, dict):
+            continue
+        label, title = it.get("label"), it.get("title")
+        if isinstance(label, str) and label:
+            values.setdefault(label.lower(), it.get("href") or it.get("value") or "")
+        inner = it.get("dict") or it.get("vec")
+        if isinstance(inner, list):
+            nested = [x.get("dict") for x in inner if isinstance(x, dict) and isinstance(x.get("dict"), list)]
+            groups.setdefault((title or label or "").lower(), []).extend(nested or [inner])
+    return values, groups
+
+
+def from_labels(items, saved_at="", collection=""):
+    """Read one newer-style entry: a post, or a collection with its posts under "Media"."""
+    values, groups = label_groups(items)
+    url = next((v for v in values.values() if isinstance(v, str) and POST_RE.search(v)), "")
+    if url:
+        owner = {}
+        for g in groups.get("owner", []):
+            owner.update(label_groups(g)[0])
+        creator = owner.get("username") or values.get("username") or owner.get("name") or ""
+        return [row(url, creator, saved_at, collection, values.get("caption") or "")]
+    name = values.get("name") or values.get("collection name") or values.get("title") or collection
+    out = []
+    for nested in groups.values():
+        for g in nested:
+            out += from_labels(g, "", name)
+    return out
 
 
 def collection_header(node):
@@ -53,6 +101,11 @@ def walk(node, creator="", collection="", out=None):
     if out is None:
         out = []
     if isinstance(node, dict):
+        if isinstance(node.get("label_values"), list):
+            found = from_labels(node["label_values"], ts_to_iso(node.get("timestamp")), collection)
+            if found:
+                out.extend(found)
+                return out
         title = node.get("title")
         if isinstance(title, str) and title and title.lower() != "collection":
             creator = title
@@ -63,8 +116,7 @@ def walk(node, creator="", collection="", out=None):
                 creator = name["value"]
         href = node.get("href")
         if isinstance(href, str) and POST_RE.search(href):
-            out.append({"url": href, "creator": creator, "saved_at": ts_to_iso(node.get("timestamp")),
-                        "collection": collection})
+            out.append(row(href, creator, ts_to_iso(node.get("timestamp")), collection))
         stamp = ""
         if isinstance(smd, dict):
             for v in smd.values():
@@ -86,7 +138,7 @@ def walk(node, creator="", collection="", out=None):
             walk(v, creator, current, out)
     elif isinstance(node, str):
         if POST_RE.search(node) and node.strip().startswith("http"):
-            out.append({"url": node.strip(), "creator": creator, "saved_at": "", "collection": collection})
+            out.append(row(node.strip(), creator, "", collection))
     return out
 
 
@@ -97,7 +149,7 @@ def from_html(text):
         if POST_RE.search(url):
             before = re.sub(r"<[^>]+>", " ", text[max(0, m.start() - 400):m.start()])
             words = before.split()
-            out.append({"url": url, "creator": words[-1] if words else "", "saved_at": "", "collection": ""})
+            out.append(row(url, words[-1] if words else ""))
     return out
 
 
@@ -135,7 +187,7 @@ def main():
         code = POST_RE.search(r["url"]).group(1)
         if code in by_code:
             kept = by_code[code]
-            for k in ("creator", "saved_at", "collection"):
+            for k in ("creator", "saved_at", "collection", "caption"):
                 if not kept[k] and r[k]:
                     kept[k] = r[k]
             continue
@@ -145,13 +197,13 @@ def main():
     unique = list(by_code.values())
     unique.sort(key=lambda r: r["saved_at"], reverse=True)
     if "--csv" in sys.argv:
-        w = csv.DictWriter(sys.stdout, fieldnames=["url", "shortcode", "creator", "saved_at", "collection"])
+        w = csv.DictWriter(sys.stdout, fieldnames=["url", "shortcode", "creator", "saved_at", "collection", "caption"])
         w.writeheader()
         w.writerows(unique)
     else:
         for r in unique:
             print(json.dumps(r, ensure_ascii=False))
-    print(f"{len(unique)} saved posts found", file=sys.stderr)
+    print(f"{len(unique)} saved posts found, {sum(1 for r in unique if r['caption'])} with a caption", file=sys.stderr)
 
 
 if __name__ == "__main__":

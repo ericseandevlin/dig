@@ -1,11 +1,13 @@
 {
   "name": "ericdevlin",
-  "owner": { "name": "Eric Devlin" },
+  "owner": {
+    "name": "Eric Devlin"
+  },
   "plugins": [
     {
       "name": "dig",
       "source": "./",
-      "description": "Turn your Instagram saves into notes you can act on, filed in Notion, and turn any one of them into a small working prototype."
+      "description": "Turn a saved Instagram post into a small working prototype, or a note you can act on."
     }
   ]
 }

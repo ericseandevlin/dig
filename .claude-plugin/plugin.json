@@ -1,7 +1,19 @@
 {
   "name": "dig",
-  "version": "0.1.0",
-  "description": "Turn your Instagram saves into notes you can act on, filed in Notion, and turn any one of them into a small working prototype.",
-  "author": { "name": "Eric Devlin" },
-  "keywords": ["instagram", "saves", "notion", "prototype", "bookmarks"]
+  "version": "0.2.0",
+  "description": "Turn a saved Instagram post into a small working prototype, or a note you can act on.",
+  "author": {
+    "name": "Eric Devlin"
+  },
+  "keywords": [
+    "instagram",
+    "saves",
+    "notion",
+    "prototype",
+    "bookmarks"
+  ],
+  "homepage": "https://dig.ericdevlin.co",
+  "repository": "https://github.com/ericseandevlin/dig",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://github.com/ericseandevlin/dig#privacy"
 }
