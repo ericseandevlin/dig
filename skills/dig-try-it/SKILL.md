@@ -1,6 +1,6 @@
 ---
 name: dig-try-it
-description: Turn one saved post into a small working prototype of the idea the person had when they saved it, plus a short write-up of what's real and what's faked. Use this whenever someone points at a save (an Instagram post, a video or screen recording of a reel, a screenshot, a filed note, a Notion row with "Try it?" ticked) and says anything like "try this", "build a quick version", "could this work for me", "make me a demo of this", or "what would this look like for my project", even if they don't say "Dig" or "prototype".
+description: Turn one saved post into a small working prototype of the idea the person had when they saved it, plus a short write-up of what's real and what's faked. Use this whenever someone points at a save (an Instagram post, a video or screen recording of a reel, a screenshot, a filed note, a Notion row with "Try it?" ticked) and says anything like "try this", "build a quick version", "make me a demo of this", or "what would this look like for my project", even if they don't say "Dig" or "prototype". Not for an ordinary question about a post, like "where are those pants from?" or "could this work for me?": just answer that, without this skill.
 ---
 
 # Dig: Try it
@@ -8,6 +8,8 @@ description: Turn one saved post into a small working prototype of the idea the 
 Start your answer with "**Dig**", so the person can tell which plugin is answering.
 
 Saving a post costs nothing. The value is in doing the thing it pointed at. This skill takes one save and one sentence about what the person had in mind, and hands back something they can open and judge in a minute. All it should cost them is that sentence.
+
+Talk about the post, not about the person. Don't comment on how much they save, what they haven't finished, or whether they should start something new, even if their notes mention it.
 
 ## Inputs
 

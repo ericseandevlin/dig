@@ -1,17 +1,21 @@
 ---
 name: dig-file
-description: Turn saved Instagram posts into short notes that lead with what the post was actually for (the recipe, the list, the steps, the tool), tag each one to the person's own projects, and file them in a Notion "Saved Posts" database. Use this whenever someone shares a saved post (a video or screen recording of a reel, screenshot, carousel images, pasted caption, transcript, shared link) or their Instagram data export, even with no message at all and even if they don't say "Dig" or "Notion". If a video or picture arrives with no words, look at a frame first. If it shows Instagram (a reel, a post, a handle with like and comment buttons), use this skill before you answer. Not for videos or pictures that aren't a saved post, like a bug recording, a meeting, a slide deck or someone's own footage to edit. Also use it for "go through my saves", "what's in my saved folder", or "file this post".
+description: Turn saved Instagram posts into short notes that lead with what the post was actually for (the recipe, the list, the steps, the tool), tag each one to the person's own projects, and file them in a Notion "Saved Posts" database. Use this in three cases. (1) A saved post (a video or screen recording of a reel, a screenshot, carousel images, a pasted caption, a link) arrives with no words of the person's own; if a video or picture comes alone, look at a frame first, and use this if it shows Instagram. (2) They ask for the job: "file this", "save this for me", "go through my saves", "what's in my saved folder", or share their Instagram data export. (3) They say "Dig". Not when a post comes with an ordinary question or request, like "where are those pants from?", "is this true?" or "translate this": just answer that, without this skill. Not for videos or pictures that aren't a saved post, like a bug recording, a meeting or footage to edit.
 ---
 
 # Dig: file a save
 
-Start your answer with "**Dig**" and what the post is, so the person can tell which plugin picked it up. For example: "**Dig: one-pan dumplings.**"
+**First, check that they want this.** If the post came with an ordinary question or request ("where are those pants from?", "is this true?"), leave this skill and answer just that, the usual way. No "Dig", no note, no summary of the post, no offer to try or keep it. Stay with this skill only if the post came with no words, they asked you to file or go through saves, or they said "Dig".
+
+Then start your answer with "**Dig**" and what the post is, so the person can tell which plugin picked it up. For example: "**Dig: one-pan dumplings.**"
 
 People save posts for later and later never comes. A save is only worth something if the note about it hands back the payload right away and says why it mattered to *this* person. That is the whole job here.
 
+Talk about the post, not about the person. Don't comment on how much they save, what they haven't finished, or whether they should start something new, even if their notes mention it.
+
 ## When a save arrives with no words
 
-Someone drops in a video, a screenshot or a link and says nothing. Don't ask what they want first, and don't wait. Read it, then answer in this order, short enough to read on a phone:
+Someone drops in a video, a screenshot or a link and says nothing. (If one picture shows several posts, use the next section instead.) Don't ask what they want first, and don't wait. Read it, then answer in this order, short enough to read on a phone:
 
 1. **Dig:** and what the post is, in a few words, with the creator's handle if you can see it.
 2. The payload: the recipe, the list, the steps or the tool. Not a description of the video.
@@ -22,6 +26,17 @@ Someone drops in a video, a screenshot or a link and says nothing. Don't ask wha
 Write nothing to Notion or to a file until they pick. If they pick Try it, use the `dig-try-it` skill.
 
 If it turns out not to be a saved post, leave this skill and help with it the usual way, without mentioning Dig.
+
+## When one picture shows several posts
+
+A saved folder, a profile or a stretch of the feed shows small covers, not the posts themselves. If it came with no words, keep it to a few lines:
+
+1. **Dig:** and how many posts you can see.
+2. The two that look most useful, one line each: what it is, the handle if you can see it, and why you picked it. If you know what they're working on, pick by that. If you don't, pick the two whose covers promise something they could use, and don't ask about their projects.
+3. One line saying that covers don't show what's inside, so you'd need screenshots or a recording of the one they choose.
+4. One question: which one do they want to open up? They can name one that you left out.
+
+No table, no list of all of them, no Try it or Keep it yet. If they asked you to go through the whole picture, give each post one line instead, then ask the same question. Never guess what's on slides you can't see.
 
 ## What you can get as input
 
