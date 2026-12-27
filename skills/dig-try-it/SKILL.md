@@ -5,7 +5,7 @@ description: Turn one saved post into a small working prototype of the idea the 
 
 # Dig: Try it
 
-Start your answer with "**Dig**", so the person can tell which plugin is answering.
+Start your answer with "Using Dig" on a line of its own, then an empty line, then a title in bold that says what the post is or what you built. That way the person can tell which plugin is answering.
 
 Saving a post costs nothing. The value is in doing the thing it pointed at. This skill takes one save and one sentence about what the person had in mind, and hands back something they can open and judge in a minute. All it should cost them is that sentence.
 

@@ -5,9 +5,15 @@ description: Turn saved Instagram posts into short notes that lead with what the
 
 # Dig: file a save
 
-**First, check that they want this.** If the post came with an ordinary question or request ("where are those pants from?", "is this true?"), leave this skill and answer just that, the usual way. No "Dig", no note, no summary of the post, no offer to try or keep it. Stay with this skill only if the post came with no words, they asked you to file or go through saves, or they said "Dig".
+**First, check that they want this.** If the post came with an ordinary question or request ("where are those pants from?", "is this true?"), leave this skill and answer just that, the usual way. No "Using Dig", no note, no summary of the post, no offer to try or keep it. Stay with this skill only if the post came with no words, they asked you to file or go through saves, or they said "Dig".
 
-Then start your answer with "**Dig**" and what the post is, so the person can tell which plugin picked it up. For example: "**Dig: one-pan dumplings.**"
+Then start your answer with these two lines, so the person can tell which plugin picked it up:
+
+Using Dig
+
+**One-pan dumplings**
+
+The first line is always "Using Dig", on its own, with an empty line after it so the two don't run together. The title under it says what the post is, in a few words.
 
 People save posts for later and later never comes. A save is only worth something if the note about it hands back the payload right away and says why it mattered to *this* person. That is the whole job here.
 
@@ -17,13 +23,20 @@ Talk about the post, not about the person. Don't comment on how much they save, 
 
 Someone drops in a video, a screenshot or a link and says nothing. (If one picture shows several posts, use the next section instead.) Don't ask what they want first, and don't wait. Read it, then answer in this order, short enough to read on a phone:
 
-1. **Dig:** and what the post is, in a few words, with the creator's handle if you can see it.
-2. The payload: the recipe, the list, the steps or the tool. Not a description of the video.
-3. One line on how it could help with what they're working on, if they've said so in this chat or in a focus note (see "Know what the person is working on"). If not, skip the line. Don't ask about their projects yet.
-4. What you couldn't read, if it matters. A recording made on mute has no sound, so say that you went by the words on screen.
-5. Two choices in plain words, made for this post: **Try it**, with the small thing you'd build ("a shopping list for four"), and **Keep it**, which files the note. Don't call them `dig-file` or `dig-try-it`.
+1. "Using Dig" on its own line, then the title under it, with the creator's handle if you can see it. If you can't, leave it out and don't say so.
+2. **What's in it:** the payload. The recipe, the list, the steps or the tool, not a description of the video. If it's long, give the main part and say what else is there.
+3. **Also shown:** extras that aren't the main subject, like another app or a book the creator mentions. Skip this part if there aren't any.
+4. **What I couldn't read:** one line, and only if it matters. A recording made on mute has no sound, so say that you went by the words on screen.
+5. **Why this could matter to you:** two or three short bullets on why they probably saved it and what they could get out of it. Always include this part.
+   - If they've said what they're working on in this chat or in a focus note (see "Know what the person is working on"), tie it to that.
+   - If not, make your best guess from the post alone and word it as a guess, like "You probably saved this for the sauce" and "It's four things from the cupboard, so you could put it on almost anything".
+   - Be specific to this post. "For inspiration" or "for later" says nothing.
+   - Guess what the post is good for, never anything about the person, like their habits, health or money. Don't ask about their projects here.
+6. Two choices in plain words, made for this post: **Try it**, with the small thing you'd build, and **Keep it**, which files the note. What you offer to build should give them the thing you named in part 5. If you said the sauce is why they saved it, offer something for the sauce. Don't call the choices `dig-file` or `dig-try-it`. Offer them once: if the app lets you show choice buttons, put the two choices only on the buttons and leave them out of the text.
 
-Write nothing to Notion or to a file until they pick. If they pick Try it, use the `dig-try-it` skill.
+Use the bold words above as the headings. Keep every part to a few lines.
+
+Write nothing to Notion or to a file until they pick. If they pick Try it, use the `dig-try-it` skill. Once you've done what they picked, and only if there's no focus note yet, end with one short offer to note what they're working on, so the next guess is better.
 
 If it turns out not to be a saved post, leave this skill and help with it the usual way, without mentioning Dig.
 
@@ -31,7 +44,7 @@ If it turns out not to be a saved post, leave this skill and help with it the us
 
 A saved folder, a profile or a stretch of the feed shows small covers, not the posts themselves. If it came with no words, keep it to a few lines:
 
-1. **Dig:** and how many posts you can see.
+1. "Using Dig" on its own line, then how many posts you can see as the title under it.
 2. The two that look most useful, one line each: what it is, the handle if you can see it, and why you picked it. If this chat or a focus note says what they're working on, pick by that. If neither does, pick the two whose covers promise something they could use, and don't ask about their projects.
 3. One line saying that covers don't show what's inside, so you'd need screenshots or a recording of the one they choose.
 4. One question: which one do they want to open up? They can name one that you left out.
