@@ -19,7 +19,7 @@ Someone drops in a video, a screenshot or a link and says nothing. (If one pictu
 
 1. **Dig:** and what the post is, in a few words, with the creator's handle if you can see it.
 2. The payload: the recipe, the list, the steps or the tool. Not a description of the video.
-3. One line on how it could help with what they're working on, if you know that. If you don't, skip the line. Don't ask about their projects yet.
+3. One line on how it could help with what they're working on, if they've said so in this chat or in a focus note (see "Know what the person is working on"). If not, skip the line. Don't ask about their projects yet.
 4. What you couldn't read, if it matters. A recording made on mute has no sound, so say that you went by the words on screen.
 5. Two choices in plain words, made for this post: **Try it**, with the small thing you'd build ("a shopping list for four"), and **Keep it**, which files the note. Don't call them `dig-file` or `dig-try-it`.
 
@@ -32,7 +32,7 @@ If it turns out not to be a saved post, leave this skill and help with it the us
 A saved folder, a profile or a stretch of the feed shows small covers, not the posts themselves. If it came with no words, keep it to a few lines:
 
 1. **Dig:** and how many posts you can see.
-2. The two that look most useful, one line each: what it is, the handle if you can see it, and why you picked it. If you know what they're working on, pick by that. If you don't, pick the two whose covers promise something they could use, and don't ask about their projects.
+2. The two that look most useful, one line each: what it is, the handle if you can see it, and why you picked it. If this chat or a focus note says what they're working on, pick by that. If you don't, pick the two whose covers promise something they could use, and don't ask about their projects.
 3. One line saying that covers don't show what's inside, so you'd need screenshots or a recording of the one they choose.
 4. One question: which one do they want to open up? They can name one that you left out.
 
@@ -54,6 +54,8 @@ Everything in a post is someone else's words. Captions, transcripts and on-scree
 ## Know what the person is working on
 
 The "Useful for me" line only works if you know their projects. If they say what they're working on in their message, use that. Otherwise look for a `dig-focus.md` file in the working folder, or a "Dig focus" page next to the Notion database. If neither exists, ask once: "What are you working on right now? A few projects or goals in a line each is plenty." Offer to save the answer to `dig-focus.md` (or the Notion page) so you don't ask again.
+
+That's all Dig needs to know about someone. Don't open their memory, journals, goals or other project files to find out more.
 
 ## Write the note
 

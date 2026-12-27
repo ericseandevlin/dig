@@ -29,7 +29,7 @@ A prototype, not a product. Pick the cheapest form that shows whether the idea w
 - a side-by-side before and after
 - a filled template or worked example, when the post is reading material rather than a tool
 
-Use the person's own material when you have it (their site, their product, their brand) so they can judge it in their real context. If you can't reach it (a site that won't load from here, a file you don't have), ask for a saved copy or a screenshot, or build on clearly labeled sample data and say plainly that it hasn't been tried on theirs yet.
+Use the person's own material when they've given it to you or pointed you at it (their site, their product, their brand) so they can judge it in their real context. Don't go through their memory, goals or other personal files to look for it. If you can't reach it (a site that won't load from here, a file you don't have), ask for a saved copy or a screenshot, or build on clearly labeled sample data and say plainly that it hasn't been tried on theirs yet.
 
 Keep it to one sitting. Stop at "good enough to judge".
 
