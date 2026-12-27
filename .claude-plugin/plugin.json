@@ -1,6 +1,6 @@
 {
   "name": "dig",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Turn a saved Instagram post into a small working prototype, or a note you can act on.",
   "author": {
     "name": "Eric Devlin"
