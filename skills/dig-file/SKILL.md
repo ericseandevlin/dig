@@ -32,7 +32,7 @@ If it turns out not to be a saved post, leave this skill and help with it the us
 A saved folder, a profile or a stretch of the feed shows small covers, not the posts themselves. If it came with no words, keep it to a few lines:
 
 1. **Dig:** and how many posts you can see.
-2. The two that look most useful, one line each: what it is, the handle if you can see it, and why you picked it. If this chat or a focus note says what they're working on, pick by that. If you don't, pick the two whose covers promise something they could use, and don't ask about their projects.
+2. The two that look most useful, one line each: what it is, the handle if you can see it, and why you picked it. If this chat or a focus note says what they're working on, pick by that. If neither does, pick the two whose covers promise something they could use, and don't ask about their projects.
 3. One line saying that covers don't show what's inside, so you'd need screenshots or a recording of the one they choose.
 4. One question: which one do they want to open up? They can name one that you left out.
 
