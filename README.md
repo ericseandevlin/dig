@@ -67,7 +67,7 @@ The [splat window](https://ericdevlin.co/lab/splat-window/) on my site started t
 - **A list in Notion.** Each row needs a caption, a transcript or a picture. This part is new and has only been tested on made-up saves.
 - **Screenshots** work well. Send every slide of a carousel.
 - **The caption or a transcript**, pasted in.
-- **A downloaded video**, in Claude Code with `ffmpeg` installed. Add a speech-to-text tool like `whisper` if you want it to hear the audio.
+- **A video or a screen recording of a reel**, in Claude Code with `ffmpeg` installed. Add a speech-to-text tool like `whisper` if you want it to hear the audio. Claude's help page doesn't list video among the files its app takes, so if yours won't take one, send screenshots.
 - **Your downloaded Instagram saves**, as JSON. [How to download them](https://dig.ericdevlin.co/docs.html#export). Dig takes notes from the captions, ten saves at a time. Older files have no captions, and pictures are never in there, so it asks for a screenshot of any save it can't read. This part is new and has only been tested on made-up saves, so tell me if it trips on yours.
 
 A link by itself usually stops at Instagram's login page.

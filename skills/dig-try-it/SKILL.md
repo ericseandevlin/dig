@@ -1,15 +1,17 @@
 ---
 name: dig-try-it
-description: Turn one saved post into a small working prototype of the idea the person had when they saved it, plus a short write-up of what's real and what's faked. Use this whenever someone points at a save (an Instagram post, a screenshot, a filed note, a Notion row with "Try it?" ticked) and says anything like "try this", "build a quick version", "could this work for me", "make me a demo of this", or "what would this look like for my project", even if they don't say "Dig" or "prototype".
+description: Turn one saved post into a small working prototype of the idea the person had when they saved it, plus a short write-up of what's real and what's faked. Use this whenever someone points at a save (an Instagram post, a video or screen recording of a reel, a screenshot, a filed note, a Notion row with "Try it?" ticked) and says anything like "try this", "build a quick version", "could this work for me", "make me a demo of this", or "what would this look like for my project", even if they don't say "Dig" or "prototype".
 ---
 
 # Dig: Try it
+
+Start your answer with "**Dig**", so the person can tell which plugin is answering.
 
 Saving a post costs nothing. The value is in doing the thing it pointed at. This skill takes one save and one sentence about what the person had in mind, and hands back something they can open and judge in a minute. All it should cost them is that sentence.
 
 ## Inputs
 
-- **The save.** A filed note, a screenshot, a caption, a transcript, or a Notion row from the Saved Posts database. If you only have a link and can't read it, ask for a screenshot or the caption.
+- **The save.** A filed note, a screenshot, a video or screen recording, a caption, a transcript, or a Notion row from the Saved Posts database. For a video, take frames the way the `dig-file` skill says. If you only have a link and can't read it, ask for a screenshot or the caption.
 - **Their line.** One sentence on what they had in mind. If they didn't give one, ask a single question: "What did you want to try with this?" Offer two or three guesses based on the post and their focus note (`dig-focus.md` or the "Dig focus" page) so they can just pick.
 
 Their line is the brief. The post is background. If they ask "what ideas would work for me?", the first deliverable is ideas, not code. If they narrow the scope, stay inside it.
