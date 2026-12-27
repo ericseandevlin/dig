@@ -13,7 +13,7 @@ Talk about the post, not about the person. Don't comment on how much they save, 
 
 ## Inputs
 
-- **The save.** A filed note, a screenshot, a video or screen recording, a caption, a transcript, or a Notion row from the Saved Posts database. For a video, take frames the way the `dig-file` skill says. If you only have a link and can't read it, ask for a screenshot or the caption.
+- **The save.** A filed note, a screenshot, a video or screen recording, a caption, a transcript, or a Notion row from the Saved Posts database. For a video, take frames the way the `dig-file` skill says. If you only have a link, open it the way the `dig-file` skill says under "When you get a link".
 - **Their line.** One sentence on what they had in mind. If they didn't give one, ask a single question: "What did you want to try with this?" Offer two or three guesses based on the post and their focus note (`dig-focus.md` or the "Dig focus" page) so they can just pick.
 
 Their line is the brief. The post is background. If they ask "what ideas would work for me?", the first deliverable is ideas, not code. If they narrow the scope, stay inside it.

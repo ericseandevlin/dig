@@ -42,11 +42,11 @@ Here's my list of saved posts in Notion. Take notes on them.
 - It also writes down what the creator is holding back ("comment and I'll DM it") and anything it couldn't read.
 - Dig asks what you're working on, so it can say why a save might be useful to you. In Claude Code or Notion it can save your answer, so it only asks once. If a save doesn't fit anything, the note says "Nothing specific."
 
-Have one post? Attach a screenshot and say "file it."
+Have one post? Paste its link or attach a screenshot.
 
 ## Try it
 
-Attach a screenshot of a post, or paste its caption, and say what you were thinking:
+Paste a post's link or attach a screenshot, and say what you were thinking:
 
 ```
 Try this. Make me a shopping list for six.
@@ -65,16 +65,15 @@ The [splat window](https://ericdevlin.co/lab/splat-window/) on my site started t
 ## What to give it
 
 - **A list in Notion.** Each row needs a caption, a transcript or a picture. This part is new and has only been tested on made-up saves.
-- **Screenshots** work well. Send every slide of a carousel.
+- **A link to the post.** Dig opens it in Claude's browser when your app has one, and reads the caption and every slide. If Instagram wants a login first, you can log in yourself in that browser, or send screenshots.
+- **Screenshots** of whichever slides you want it to read.
 - **The caption or a transcript**, pasted in.
 - **A video or a screen recording of a reel**, in Claude Code with `ffmpeg` installed. Add a speech-to-text tool like `whisper` if you want it to hear the audio. Claude's help page doesn't list video among the files its app takes, so if yours won't take one, send screenshots.
 - **Your downloaded Instagram saves**, as JSON. [How to download them](https://dig.ericdevlin.co/docs.html#export). Dig takes notes from the captions, ten saves at a time. Older files have no captions, and pictures are never in there, so it asks for a screenshot of any save it can't read. This part is new and has only been tested on made-up saves, so tell me if it trips on yours.
 
-A link by itself usually stops at Instagram's login page.
-
 ## What it reads and writes
 
-- **Reads:** the screenshots, captions or files you give it, your answer about what you're working on, and your list in Notion if you connect it. Never your Instagram account.
+- **Reads:** the screenshots, captions or files you give it, your answer about what you're working on, and your list in Notion if you connect it. If you send a post's link, it reads that post.
 - **In Claude:** what it builds and your notes show up in the chat.
 - **In Claude Code:** builds go in a folder called `try-it`, notes go in `saved-posts.md`, and your answer goes in `dig-focus.md`.
 - **In Notion:** notes go in a database called Saved Posts, or in your own if you tell Dig to use it. It's told to ask before it makes one. After that it adds notes as it goes.
@@ -82,7 +81,7 @@ A link by itself usually stops at Instagram's login page.
 
 ## Privacy
 
-Dig has no server and collects nothing. It never asks for your Instagram login. What you share goes to Claude, and to your own Notion if you connect it. Their terms cover what they do with it.
+Dig has no server and collects nothing. It never asks for your Instagram password. If a post needs a login, you do that part yourself in the browser, and Dig is told to read only the post you sent. What you share goes to Claude, and to your own Notion if you connect it. Their terms cover what they do with it.
 
 There's more on the [questions page](https://dig.ericdevlin.co/docs.html).
 
