@@ -1,4 +1,4 @@
-![Dig, for the Instagram posts you saved and never opened again](docs/dig.png)
+![Dig. Turn Instagram saves into things you can try.](docs/dig.png)
 
 # Dig
 
